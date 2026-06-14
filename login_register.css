@@ -1,0 +1,288 @@
+/* auth.css - shared by login.php and register.php */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* { 
+  box-sizing: border-box; 
+  margin: 0px; 
+  padding: 0; 
+  font-family: 'Poppins', sans-serif; 
+}
+
+html, body { height: 100%; }
+
+body {
+  background: linear-gradient(180deg, #1b286b 0%, #575d72 100%);
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow-y: auto;
+  position: relative;
+  padding: 20px 0;
+}
+
+/* === SEC BACKGROUND BEHIND THE CARD === */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("LOGO/sec-background.jpg") center center / 100% 100% no-repeat;
+  z-index: -1;
+  opacity: 0.25;
+  filter: brightness(0.95);
+  background-attachment: fixed;
+}
+
+/* MAIN CARD */
+.card {
+  width: 92%;
+  max-width: 1100px;
+  min-height: 520px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(20,24,40,0.08);
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.3s ease-in-out;
+  z-index: 1;
+}
+
+/* PANELS */
+.panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.panel.form {
+  background: #fff;
+}
+
+.panel.brand {
+  background: linear-gradient(180deg, #4965c4 0%, #c8cce0 100%);
+  color: #fff;
+}
+
+/* === PCU LOGO OVERLAY === */
+.panel.brand::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("LOGO/pcu-logo.png") center center / 110% no-repeat;
+  opacity: 0.2;
+  z-index: 0;
+  border-radius: 3%;
+}
+
+.panel.brand > * {
+  position: relative;
+  z-index: 1;
+}
+/* Curved edges for large screens */
+.panel.brand.left {
+  border-top-right-radius: 40px;
+  border-bottom-right-radius: 40px;
+}
+.panel.brand.right {
+  border-top-left-radius: 40px;
+  border-bottom-left-radius: 40px;
+}
+
+.brand-title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 55px;
+  letter-spacing: 1px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.brand-text {
+  font-size: 1.5rem;
+  opacity: 0.95;
+  line-height: 1.6;
+  max-width:465px;
+  color: black;
+  text-align: center;
+}
+
+/* FORM BOX */
+.form-box {
+  width: 100%;
+  max-width: 420px;
+  align-content: center;
+}
+
+.form-box h2 {
+  font-size: 2rem;
+  color: #3f51b5;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.form-box .lead {
+  color: black;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+/* GOOGLE BUTTON */
+.btn-google {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  background: #fff;
+  color: #111;
+  border: 1px solid #e6e6e6;
+  text-decoration: none;
+  font-weight: 600;
+  justify-content: center;
+  transition: 0.2s;
+  border-color: blue;
+}
+.btn-google:hover { background: #f3f3f3; }
+.btn-google img { width: 20px; height: 20px; }
+
+/* FORM FIELDS */
+.input-row { margin-bottom: 14px; position: relative; }
+.input-row input,
+.input-row select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  background: #fafafa;
+  font-size: 15px;
+  color: #222;
+  border-color: blue;
+}
+.input-row i {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+}
+
+/* BUTTONS */
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  background: #3c51ae;
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn-primary:hover { background: #33459b; }
+
+.btn-secondary {
+  width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #3f51b5 0%, #3952a8 100%);
+    color: #fff;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    justify-content: center;
+}
+
+/* Modal Styles */
+ .modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+  background-color: white;
+  margin: 5% auto;
+  padding: 20px;
+  width: 80%; 
+  max-width: 700px;
+  border-radius: 8px;
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.terms-content {
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+
+/* === SLIDE ANIMATION === */
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.panel.brand.right { animation: slideInRight 0.8s ease forwards; }
+.panel.brand.left { animation: slideInRight 0.8s ease forwards; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .card { flex-direction: column; min-height: auto; border-radius: 12px; }
+  .panel.brand.left, .panel.brand.right { border-radius: 0; }
+  .panel { padding: 28px; }
+  .panel.brand { min-height: 180px; }
+  .form-box { max-width: 100%; }
+}
+.text-center {
+    text-align: center;
+}
+
+
+.admin-text-link {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 9999;
+}
+
+.admin-text-link a {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;       /* Smaller text */
+  color: #ffffff;
+  text-decoration: none;
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  gap: 4px;              /* Small space between icon + text */
+  transition: 0.15s;
+}
+
+.admin-text-link a:hover {
+  background: rgba(255, 255, 255, 0.25);
+}

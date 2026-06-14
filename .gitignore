@@ -1,0 +1,41 @@
+# PHP Composer
+vendor/
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+
+# Environment files
+.env
+
+# Face images
+face_images/
+
+# IDE
+.vscode/
+.idea/
+
+# Archives
+*.zip
+*.rar 
+
+# Logs
+*.log
+
+# Python virtual env
+venv/
+
+# Composer packages
+vendor/
+
+# Face images
+face_images/
+
+# Credentials
+.env
+credentials.json
+client_secret.json
